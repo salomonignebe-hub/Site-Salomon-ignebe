@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENHEBETech Pro - Formation Numérique Professionnelle</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234F8EF7'/><text y='.9em' font-size='60' x='12' font-weight='900' fill='white' font-family='Arial'>E</text></svg>">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a class="navbar-brand" href="#" onclick="loadPage('home')">
+    <div class="navbar-logo">E</div>
+    <span class="navbar-brand-text">ENHEBE<span>Tech</span> Pro</span>
+  </a>
+  <div class="navbar-menu">
+    <button class="nav-btn" id="nav-home" onclick="loadPage('home')">Accueil</button>
+    <button class="nav-btn" id="nav-modules" onclick="loadPage('modules')">Modules</button>
+    <!-- Menu invité -->
+    <div id="navGuest" style="display:flex;align-items:center;gap:8px;">
+      <button class="nav-btn" onclick="showModal('login')">Se connecter</button>
+      <button class="nav-btn nav-cta" onclick="showModal('register')">S'inscrire</button>
+    </div>
+    <!-- Menu utilisateur -->
+    <div id="navUser" style="display:none;align-items:center;gap:8px;">
+      <button class="nav-btn" id="nav-dashboard" onclick="loadPage('dashboard')">Mon espace</button>
+      <button class="nav-btn" id="nav-certificats" onclick="loadPage('certificats')">🏆 Certificats</button>
+      <button class="nav-btn" id="nav-admin" onclick="loadPage('admin')" style="display:none;color:#F59E0B;">⚙️ Admin</button>
+      <div class="user-avatar" id="userAvatar" onclick="handleLogout()" title="Déconnexion">?</div>
+      <span style="color:rgba(255,255,255,0.6);font-size:13px;" id="navUserName"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== PAGE ACCUEIL ===== -->
+<div id="page-home" class="page active" style="padding-top:0;">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">Plateforme de formation #1 en Afrique</div>
+        <h1>Formez-vous avec les <span>meilleurs experts</span> du numérique</h1>
+        <p>Maîtrisez Word, Excel, PowerPoint, Publisher, la Programmation Web et l'Intelligence Artificielle. Des formations certifiantes conçues pour booster votre carrière.</p>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" onclick="loadPage('modules')">🚀 Commencer gratuitement</button>
+          <button class="btn-hero-secondary" onclick="scrollToFeatures()">Découvrir →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><h3>6</h3><p>Modules de formation</p></div>
+          <div class="hero-stat"><h3>81</h3><p>Leçons disponibles</p></div>
+          <div class="hero-stat"><h3>100%</h3><p>Certificat reconnu</p></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Module cards en miniature -->
+        <div class="module-card-mini">
+          <div class="icon" style="background:#185ABD;">W</div>
+          <h4>Microsoft Word</h4>
+          <p>12 leçons · 15h</p>
+        </div>
+        <div class="module-card-mini">
+          <div class="icon" style="background:#107C41;">X</div>
+          <h4>Microsoft Excel</h4>
+          <p>15 leçons · 18h</p>
+        </div>
+        <div class="module-card-mini">
+          <div class="icon" style="background:#D24726;">P</div>
+          <h4>PowerPoint</h4>
+          <p>10 leçons · 12h</p>
+        </div>
+        <div class="module-card-mini">
+          <div class="icon" style="background:#6C3CE4;">&lt;/&gt;</div>
+          <h4>Programmation Web</h4>
+          <p>20 leçons · 25h</p>
+        </div>
+        <div class="module-card-mini" style="grid-column:span 2;">
+          <div class="icon" style="background:#FF6B35;">AI</div>
+          <h4>Intelligence Artificielle</h4>
+          <p>16 leçons · 20h — Module avancé</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <div class="section-badge">Pourquoi choisir ENHEBETech Pro?</div>
+      <h2>Tout ce dont vous avez besoin pour réussir</h2>
+      <p>Une plateforme complète conçue pour vous accompagner de l'inscription jusqu'à l'obtention de votre certificat.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(79,142,247,0.12);">🎓</div>
+        <h3>Certificats reconnus</h3>
+        <p>À la fin de chaque module, obtenez un certificat officiel ENHEBETech Pro téléchargeable et imprimable pour valoriser vos compétences.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(16,185,129,0.12);">📊</div>
+        <h3>Suivi de progression</h3>
+        <p>Visualisez votre avancement en temps réel. Votre progression est sauvegardée automatiquement pour reprendre là où vous vous êtes arrêté.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(245,158,11,0.12);">⚡</div>
+        <h3>Apprentissage flexible</h3>
+        <p>Apprenez à votre rythme, quand vous voulez. Les modules sont accessibles 24h/24, 7j/7, depuis n'importe quel appareil.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(239,68,68,0.12);">🎯</div>
+        <h3>Contenu pratique</h3>
+        <p>Des exercices pratiques et des projets réels pour mettre en application vos nouvelles compétences immédiatement.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,58,237,0.12);">🌍</div>
+        <h3>Formation locale</h3>
+        <p>Conçu pour les professionnels africains avec des exemples et cas pratiques adaptés à notre réalité et contexte économique.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(7,117,104,0.12);">💰</div>
+        <h3>Gratuit pour commencer</h3>
+        <p>Accédez gratuitement à tous les modules de formation. Investissez dans vos compétences sans barrière financière.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES APERÇU -->
+  <section style="background:var(--primary);padding:80px 40px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-header" style="margin-bottom:50px;">
+        <div class="section-badge" style="background:rgba(79,142,247,0.2);border-color:rgba(79,142,247,0.3);">Nos formations</div>
+        <h2 style="color:white;">6 modules pour transformer votre carrière</h2>
+        <p style="color:rgba(255,255,255,0.6);">Du débutant à l'expert, nos formations couvrent les outils les plus demandés du marché.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:flex;align-items:center;gap:16px;">
+          <div style="width:52px;height:52px;background:#185ABD;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:20px;flex-shrink:0;">W</div>
+          <div><h4 style="color:white;font-weight:700;">Microsoft Word</h4><p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;">Traitement de texte professionnel</p></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:flex;align-items:center;gap:16px;">
+          <div style="width:52px;height:52px;background:#107C41;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:20px;flex-shrink:0;">X</div>
+          <div><h4 style="color:white;font-weight:700;">Microsoft Excel</h4><p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;">Tableur et analyse de données</p></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:flex;align-items:center;gap:16px;">
+          <div style="width:52px;height:52px;background:#D24726;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:20px;flex-shrink:0;">P</div>
+          <div><h4 style="color:white;font-weight:700;">PowerPoint</h4><p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;">Présentations percutantes</p></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:flex;align-items:center;gap:16px;">
+          <div style="width:52px;height:52px;background:#077568;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:14px;flex-shrink:0;">Pb</div>
+          <div><h4 style="color:white;font-weight:700;">Publisher</h4><p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;">Publication et design print</p></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:flex;align-items:center;gap:16px;">
+          <div style="width:52px;height:52px;background:#6C3CE4;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:14px;flex-shrink:0;">&lt;/&gt;</div>
+          <div><h4 style="color:white;font-weight:700;">Programmation Web</h4><p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;">HTML, CSS, JS, PHP, MySQL</p></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:flex;align-items:center;gap:16px;">
+          <div style="width:52px;height:52px;background:#FF6B35;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:18px;flex-shrink:0;">AI</div>
+          <div><h4 style="color:white;font-weight:700;">Intelligence Artificielle</h4><p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;">ML, Deep Learning, NLP</p></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <button class="btn-hero-primary" onclick="loadPage('modules')" style="font-family:Outfit,sans-serif;border:none;">Voir tous les modules →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:100px 40px;text-align:center;background:white;">
+    <div style="max-width:600px;margin:0 auto;">
+      <div style="font-size:60px;margin-bottom:24px;">🚀</div>
+      <h2 style="font-size:40px;font-weight:800;color:var(--primary);letter-spacing:-1.5px;margin-bottom:16px;">Prêt à transformer votre carrière?</h2>
+      <p style="color:var(--text-light);font-size:18px;line-height:1.7;margin-bottom:40px;">Rejoignez les professionnels qui font confiance à ENHEBETech Pro pour développer leurs compétences numériques.</p>
+      <button class="btn-hero-primary" onclick="showModal('register')" style="border:none;font-family:Outfit,sans-serif;font-size:18px;padding:20px 48px;">Créer mon compte gratuit</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>ENHEBETech Pro</strong> — Plateforme de Formation Numérique Professionnelle<br>
+    Tous droits réservés. Formez-vous. Certifiez-vous. Réussissez.</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE MODULES ===== -->
+<div id="page-modules" class="page">
+  <div class="modules-header">
+    <h1>🎓 Nos Formations</h1>
+    <p>Choisissez votre module et commencez à apprendre dès maintenant</p>
+  </div>
+  <div class="modules-grid" id="modulesGrid">
+    <div class="empty-state"><p>Chargement...</p></div>
+  </div>
+  <footer>
+    <p>© 2026 <strong>ENHEBETech Pro</strong> — Tous droits réservés</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE LEÇONS ===== -->
+<div id="page-lecons" class="page">
+  <div class="lecons-layout">
+    <div class="lecons-sidebar">
+      <h3 id="lecon-module-title">Module</h3>
+      <div id="leconsList"></div>
+    </div>
+    <div class="lecons-content" id="lecons-content-area">
+      <div class="lecon-header">
+        <h2 id="lecon-title">Titre de la leçon</h2>
+        <p id="lecon-duration" style="color:var(--text-light);font-size:14px;"></p>
+      </div>
+      <div class="lecon-body" id="lecon-content">
+        <p>Sélectionnez une leçon dans la liste à gauche.</p>
+      </div>
+      <div class="lecon-navigation">
+        <button class="btn-nav btn-prev" id="btn-prev" onclick="showLecon(currentLeconIndex - 1)">← Précédent</button>
+        <button class="btn-nav btn-complete" id="btn-complete" onclick="completeLecon()">✅ Marquer comme terminé</button>
+        <button class="btn-nav btn-next" id="btn-next" onclick="showLecon(currentLeconIndex + 1)">Suivant →</button>
+      </div>
+      <div style="margin-top:24px;">
+        <button onclick="loadPage('modules')" style="background:none;border:none;color:var(--accent);cursor:pointer;font-family:Outfit,sans-serif;font-size:14px;font-weight:600;">← Retour aux modules</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE DASHBOARD ===== -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-container">
+    <div class="dashboard-welcome">
+      <h2 id="dashUserName">Bonjour!</h2>
+      <p>Continuez votre apprentissage et atteignez vos objectifs professionnels.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card-icon">📚</div>
+        <h3 id="stat-inscrits">0</h3>
+        <p>Modules inscrits</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">✅</div>
+        <h3 id="stat-termines">0</h3>
+        <p>Modules terminés</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">📊</div>
+        <h3 id="stat-progression">0%</h3>
+        <p>Progression moyenne</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">🏆</div>
+        <h3 id="stat-certs">0</h3>
+        <p>Certificats obtenus</p>
+      </div>
+    </div>
+    <h3 class="dashboard-section-title">Mes formations en cours</h3>
+    <div id="dashModules" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div style="margin-top:32px;">
+      <button class="btn-hero-primary" onclick="loadPage('modules')" style="border:none;font-family:Outfit,sans-serif;">+ Découvrir de nouveaux modules</button>
+    </div>
+  </div>
+  <footer>
+    <p>© 2024 <strong>ENHEBETech Pro</strong> — Tous droits réservés</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE CERTIFICATS ===== -->
+<div id="page-certificats" class="page">
+  <div class="certificats-container">
+    <div class="section-header" style="text-align:left;margin-bottom:40px;">
+      <div class="section-badge">Mes réussites</div>
+      <h2 style="font-size:36px;font-weight:800;letter-spacing:-1px;">Mes Certificats 🏆</h2>
+      <p>Téléchargez vos certificats ENHEBETech Pro pour valoriser vos compétences.</p>
+    </div>
+    <div class="cert-grid" id="certGrid">
+      <div class="empty-state"><p>Chargement...</p></div>
+    </div>
+  </div>
+  <footer>
+    <p>© 2024 <strong>ENHEBETech Pro</strong> — Tous droits réservés</p>
+  </footer>
+</div>
+
+<!-- ===== CERTIFICATE PRINT VIEW ===== -->
+<div id="certificatePrint" class="certificate-print">
+  <button class="btn-close-cert" onclick="closeCertificate()">✕ Fermer</button>
+  <button class="btn-print-cert" onclick="printCertificate()">🖨️ Imprimer / Enregistrer PDF</button>
+
+  <div class="cert-document" id="certDocument">
+    <div class="cert-header">
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px;">
+        <div id="cert-module-icon" style="width:60px;height:60px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:white;"></div>
+        <div>
+          <div class="cert-org">ENHEBE<span>Tech</span> Pro</div>
+          <div class="cert-subtitle">Plateforme de Formation Numérique Professionnelle</div>
+        </div>
+      </div>
+      <div class="cert-divider"></div>
+    </div>
+
+    <div class="cert-title-text">CERTIFICAT DE RÉUSSITE</div>
+
+    <div class="cert-recipient-label">Ce certificat est délivré à</div>
+    <div class="cert-recipient-name" id="cert-recipient">Prénom NOM</div>
+
+    <div class="cert-module-text">
+      Pour avoir complété avec succès le module de formation<br>
+      <span class="cert-module-name" id="cert-module">Nom du Module</span>
+    </div>
+
+    <div style="text-align:center;margin-top:30px;color:var(--text-light);font-size:15px;">
+      Ce certificat atteste que le titulaire a suivi l'intégralité du programme de formation<br>
+      et a satisfait à toutes les exigences requises.
+    </div>
+
+    <div class="cert-date-section">
+      <div class="cert-signature">
+        <div style="width:180px;font-size:22px;font-weight:800;color:var(--primary);margin-bottom:8px;font-style:italic;">ENHEBETech Pro Le Directeur IGNEBE SALOMON ENHEBE</div>
+        <div class="cert-signature-line"></div>
+        <p>Direction Pédagogique<br>ENHEBETech Pro</p>
+      </div>
+      <div class="cert-seal">🏆</div>
+      <div style="text-align:right;">
+        <p style="color:var(--text-light);font-size:14px;margin-bottom:8px;">Date d'émission</p>
+        <p style="font-weight:700;color:var(--primary);font-size:16px;" id="cert-date-text">01 janvier 2024</p>
+        <p style="color:var(--text-light);font-size:13px;margin-top:8px;">République Démocratique du Cameroun</p>
+      </div>
+    </div>
+
+    <div class="cert-number-footer">
+      Numéro de certificat : <strong id="cert-number">ENH-XXXXXXXX-2024</strong><br>
+      Vérifiable sur : www.enhebetech.pro/verify
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL CONNEXION ===== -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+    <div class="modal-logo">
+      <div class="logo-icon">E</div>
+      <h2>Bon retour!</h2>
+      <p>Connectez-vous à votre compte ENHEBETech Pro</p>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Adresse email</label>
+        <input type="email" id="login-email" placeholder="votre@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="login-password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-submit" id="login-btn">Se connecter</button>
+    </form>
+    <div class="modal-switch">
+      Pas encore de compte? <a onclick="closeModal('modal-login');showModal('register')">S'inscrire gratuitement</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL INSCRIPTION ===== -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-register')">✕</button>
+    <div class="modal-logo">
+      <div class="logo-icon">E</div>
+      <h2>Créer un compte</h2>
+      <p>Rejoignez ENHEBETech Pro — 100% gratuit</p>
+    </div>
+    <form onsubmit="handleRegister(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" id="reg-nom" placeholder="Votre nom" required>
+        </div>
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" id="reg-prenom" placeholder="Votre prénom" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Adresse email</label>
+        <input type="email" id="reg-email" placeholder="votre@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe (min. 6 caractères)</label>
+        <input type="password" id="reg-password" placeholder="••••••••" minlength="6" required>
+      </div>
+      <button type="submit" class="btn-submit" id="reg-btn">S'inscrire gratuitement</button>
+    </form>
+    <div class="modal-switch">
+      Déjà un compte? <a onclick="closeModal('modal-register');showModal('login')">Se connecter</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE ADMIN ===== -->
+<div id="page-admin" class="page">
+  <div style="background:linear-gradient(135deg,#0A0F2E,#1a2855);padding:50px 40px 30px;">
+    <div style="max-width:1300px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;">
+        <div style="width:52px;height:52px;background:linear-gradient(135deg,#F59E0B,#d97706);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;">⚙️</div>
+        <div>
+          <h1 style="color:white;font-size:32px;font-weight:800;letter-spacing:-1px;">Tableau de bord Admin</h1>
+          <p style="color:rgba(255,255,255,0.5);font-size:15px;">ENHEBETech Pro — Vue d'ensemble de la plateforme</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1300px;margin:0 auto;padding:36px 40px;">
+
+    <!-- STATS GLOBALES -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:36px;" id="adminStatsRow">
+      <div class="stat-card"><div class="stat-card-icon">👥</div><h3 id="as-users">—</h3><p>Apprenants inscrits</p></div>
+      <div class="stat-card"><div class="stat-card-icon">📚</div><h3 id="as-inscriptions">—</h3><p>Inscriptions totales</p></div>
+      <div class="stat-card"><div class="stat-card-icon">✅</div><h3 id="as-termines">—</h3><p>Modules terminés</p></div>
+      <div class="stat-card"><div class="stat-card-icon">🏆</div><h3 id="as-certs">—</h3><p>Certificats émis</p></div>
+      <div class="stat-card"><div class="stat-card-icon">📊</div><h3 id="as-prog">—</h3><p>Progression moyenne</p></div>
+    </div>
+
+    <!-- STATS PAR MODULE -->
+    <h3 class="dashboard-section-title" style="margin-bottom:16px;">📦 Statistiques par module</h3>
+    <div style="background:white;border-radius:18px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--card-shadow);margin-bottom:36px;">
+      <table style="width:100%;border-collapse:collapse;" id="adminModuleTable">
+        <thead>
+          <tr style="background:var(--light-bg);border-bottom:2px solid var(--border);">
+            <th style="padding:16px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">MODULE</th>
+            <th style="padding:16px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">INSCRITS</th>
+            <th style="padding:16px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">TERMINÉS</th>
+            <th style="padding:16px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">CERTIFICATS</th>
+            <th style="padding:16px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">PROGRESSION MOY.</th>
+            <th style="padding:16px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">TAUX COMPLÉTION</th>
+          </tr>
+        </thead>
+        <tbody id="adminModuleTbody">
+          <tr><td colspan="6" style="padding:40px;text-align:center;color:var(--text-light);">Chargement...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TABS : APPRENANTS / CERTIFICATS -->
+    <div style="display:flex;gap:8px;margin-bottom:24px;">
+      <button onclick="adminTab('apprenants')" id="tab-apprenants" style="padding:10px 24px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:white;font-family:Outfit,sans-serif;font-size:14px;font-weight:700;cursor:pointer;">👥 Apprenants</button>
+      <button onclick="adminTab('certificats')" id="tab-certificats" style="padding:10px 24px;border-radius:10px;border:2px solid var(--border);background:white;color:var(--text);font-family:Outfit,sans-serif;font-size:14px;font-weight:600;cursor:pointer;">🏆 Certificats</button>
+    </div>
+
+    <!-- TABLEAU APPRENANTS -->
+    <div id="panel-apprenants">
+      <h3 class="dashboard-section-title" style="margin-bottom:16px;">👥 Liste des apprenants</h3>
+      <div style="background:white;border-radius:18px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--card-shadow);">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:center;">
+          <input type="text" id="searchApprenant" oninput="filterApprenants()" placeholder="🔍 Rechercher un apprenant..." style="padding:10px 16px;border:2px solid var(--border);border-radius:10px;font-family:Outfit,sans-serif;font-size:14px;outline:none;width:300px;">
+          <span id="apprenantCount" style="font-size:13px;color:var(--text-light);"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;" id="adminApprenantTable">
+            <thead>
+              <tr style="background:var(--light-bg);border-bottom:2px solid var(--border);">
+                <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">#</th>
+                <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">NOM COMPLET</th>
+                <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">EMAIL</th>
+                <th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">MODULES</th>
+                <th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">TERMINÉS</th>
+                <th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">PROGRESSION</th>
+                <th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">CERTIFICATS</th>
+                <th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">INSCRIPTION</th>
+                <th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">DÉTAIL</th>
+              </tr>
+            </thead>
+            <tbody id="adminApprenantTbody">
+              <tr><td colspan="9" style="padding:40px;text-align:center;color:var(--text-light);">Chargement...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLEAU CERTIFICATS -->
+    <div id="panel-certificats" style="display:none;">
+      <h3 class="dashboard-section-title" style="margin-bottom:16px;">🏆 Tous les certificats émis</h3>
+      <div style="background:white;border-radius:18px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--card-shadow);">
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:var(--light-bg);border-bottom:2px solid var(--border);">
+                <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">NUMÉRO</th>
+                <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">APPRENANT</th>
+                <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">EMAIL</th>
+                <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-light);font-weight:600;">MODULE</th>
+                <th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);font-weight:600;">DATE ÉMISSION</th>
+              </tr>
+            </thead>
+            <tbody id="adminCertTbody">
+              <tr><td colspan="5" style="padding:40px;text-align:center;color:var(--text-light);">Chargement...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DÉTAIL APPRENANT -->
+  <div class="modal-overlay" id="modal-apprenant-detail">
+    <div class="modal" style="width:620px;max-width:96vw;">
+      <button class="modal-close" onclick="closeModal('modal-apprenant-detail')">✕</button>
+      <div id="apprenant-detail-content">Chargement...</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2024 <strong>ENHEBETech Pro</strong> — Panneau d'administration</p>
+  </footer>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+<script>
+function scrollToFeatures() {
+  document.getElementById('features').scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+<style>
+@media print {
+  body > *:not(#certificatePrint) { display: none !important; }
+  #certificatePrint { display: block !important; position: static !important; }
+  .btn-close-cert, .btn-print-cert { display: none !important; }
+  .cert-document { margin: 0 auto; box-shadow: none; }
+}
+</style>
+</body>
+</html>
